@@ -175,7 +175,7 @@ def test_series_load_filter_and_refusals(tmp_path,stage):
         assert result['columns']==['county_fips','state_fips','county_name','rpl_themes_overall']
         assert result['rows']==[['01003','01','Baldwin',0.25]]
         assert r['hf_revision'] in result['source']['attribution'] and 'CDC' in result['source']['attribution']
-        assert svi.relation.count('*').fetchone()==(2,)
+        assert svi.relation.count('*').fetchall()==[(2,)]
         for bad in (dict(geography='1003'),dict(geography="01003' OR 1=1"),dict(start=2022),dict(end=2022)):
             with pytest.raises(axc.CatalogError):
                 svi.query(['county_name'],**bad)

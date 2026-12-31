@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "axiomcodex"
-version = "0.1.0"
+version = "0.2.0"
 description = "Clean public U.S. datasets with pinned versions, and a checker that shows what a county join would lose"
 readme = "README.md"
 license = "Apache-2.0"
@@ -18,7 +18,8 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 requires-python = ">=3.11"
-dependencies = ["duckdb>=1.5.5,<2", "h3>=4.5,<5"]
+# DuckDB before 2.0.1 can run code hidden in a crafted Parquet file (CVE-2026-111497).
+dependencies = ["duckdb>=2.0.1,<3", "h3>=4.5,<5"]
 
 [project.optional-dependencies]
 mcp = ["mcp>=2.3,<3"]

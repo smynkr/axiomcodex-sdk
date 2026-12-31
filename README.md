@@ -2,7 +2,7 @@
 
 Clean public U.S. datasets from Python, and a checker that tells you which counties a join would lose.
 
-- **487 public datasets**, including CDC PLACES and SVI, Census, USDA, EPA, EIA, IRS and USGS. Each one is pinned to an exact version and checked by SHA-256 when it is read.
+- **488 public datasets**, including CDC PLACES and SVI, Census, USDA, EPA, EIA, IRS and USGS. Each one is pinned to an exact version and checked by SHA-256 when it is read.
 - **County join checks without downloading anything.** Connecticut, Alaska and other places have changed their county codes, so a plain join can drop a whole state without an error.
 - **An MCP server** that lets an AI assistant search, query and cite the same data on your computer.
 
@@ -11,7 +11,7 @@ pip install axiomcodex          # Python only
 pip install "axiomcodex[mcp]"   # with the MCP server
 ```
 
-Python 3.11 or later. Tested on macOS and Linux.
+Python 3.11 or later and DuckDB 2.0.1 or later. Earlier DuckDB versions can run code hidden in a crafted Parquet file ([CVE-2026-111497](https://nvd.nist.gov/vuln/detail/CVE-2026-111497)). Tested on macOS and Linux.
 
 ## Check a county join
 
@@ -48,7 +48,7 @@ print(info["columns"][18])
 with axc.load("cdc-svi-counties-2022", fetch=True) as svi:
     print(svi.query(["county_name", "rpl_themes_overall"], geography="01001")["rows"])
     table = svi.relation          # a lazy DuckDB relation over every row
-    print(table.count("*").fetchone())
+    print(table.count("*").fetchall())
 ```
 
 Nothing is downloaded unless you pass `fetch=True`. Files are kept in your user cache directory. Set `AXIOMCODEX_CACHE` or pass `cache=` to change that.
