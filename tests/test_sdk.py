@@ -189,6 +189,13 @@ def test_series_load_filter_and_refusals(tmp_path,stage):
         axc.load('cdc-svi-counties-2022',cache=tmp_path,fetch=True)
 
 
+def test_series_relation_works_before_any_query(tmp_path,stage):
+    # DuckDB 2 refuses this if load() leaves a result unread. A query() first would hide it.
+    stage('cdc-svi-counties-2022',SVI)
+    with axc.load('cdc-svi-counties-2022',cache=tmp_path) as svi:
+        assert svi.relation.count('*').fetchall()==[(2,)]
+
+
 def test_county_join_names_what_is_lost_and_why():
     report = axc.check_county_join('cdc-svi-counties-2020','cdc-svi-counties-2022')
     assert (report.matched,report.left_only,report.right_only,report.lossless)==(3135,8,9,False)

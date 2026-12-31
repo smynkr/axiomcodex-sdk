@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "axiomcodex"
-version = "0.2.0"
+version = "0.2.1"
 description = "Clean public U.S. datasets with pinned versions, and a checker that shows what a county join would lose"
 readme = "README.md"
 license = "Apache-2.0"

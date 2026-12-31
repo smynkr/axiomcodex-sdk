@@ -51,7 +51,7 @@ def add_public(db, catalog, cache, items, *, fetch=False):
         files = ','.join(quote(str(p)) for p in paths)
         view = release_view(item)
         db.execute(f'CREATE TEMP VIEW {view} AS FROM read_parquet([{files}], hive_partitioning=false)')
-        if db.execute(f'SELECT count(*) FROM {view}').fetchone()[0] != item['rows']:
+        if db.execute(f'SELECT count(*) FROM {view}').fetchall() != [(item['rows'],)]:
             raise ValueError(f'Incomplete release: {key}')
 
         def add(name, label, vintage, keys, geo, period, fields, note, sql, companions=None, always=()):

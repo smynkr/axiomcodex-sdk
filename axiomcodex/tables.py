@@ -64,6 +64,7 @@ def add_table(db, name, row, fields, cache, *, fetch=False):
         raise ValueError('Release changed during staging')
     files = ','.join(quote(str(path)) for path in paths)
     db.execute(f'CREATE TEMP VIEW {name} AS FROM read_parquet([{files}], hive_partitioning=false)')
-    if db.execute(f'SELECT count(*) FROM {name}').fetchone()[0] != row['rows']:
+    # fetchone() would leave the result open, and DuckDB 2 then refuses other work on this connection.
+    if db.execute(f'SELECT count(*) FROM {name}').fetchall() != [(row['rows'],)]:
         raise ValueError(f"Incomplete release: {row['catalog_id']}")
     return Table(name, row['name'], fields, row['key_columns'], [source])
